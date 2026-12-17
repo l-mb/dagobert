@@ -5,7 +5,7 @@
 # The Python of CI (.python-version). Dependabot raises tag and digest together.
 FROM python:3.14.10-slim-trixie@sha256:3cabfd7d7aaf394e6040e79fa1eec6ca1c52b74ed9188650472695d9a9326999 AS python
 # A stage, not `COPY --from=<image>`, so that Dependabot sees the pin.
-FROM ghcr.io/astral-sh/uv:0.13.6@sha256:af22a52f5eafef3d78e551599d405c02df61919d18028f0cea8eda93bc9986d0 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.17@sha256:8378047194bd6f361220fb1a9af9cebb3f348ae967f2c7d5997d47fc3dd64fe9 AS uv
 
 FROM python AS build
 COPY --from=uv /uv /usr/local/bin/uv
